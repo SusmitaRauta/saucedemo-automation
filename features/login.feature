@@ -41,3 +41,18 @@ Feature: SauceDemo Login
     And I open the shopping cart
     Then I should see all 3 products in the cart
     And each product should have quantity 1
+
+   @smoke @checkout
+  Scenario: Complete checkout with multiple products
+    Given I am on the SauceDemo login page
+    When I enter username "standard_user" and password "secret_sauce"
+    And I click the login button
+    Then I should see the products page
+    When I add multiple products to the cart
+    And I open the shopping cart
+    And I click the checkout button
+    And I enter customer information
+    And I click the continue button
+    Then I should see the checkout overview with 3 products
+    When I finish the order
+    Then I should see the order confirmation message

@@ -3,6 +3,7 @@ from behave import given, when, then
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
 from pages.cart_page import CartPage
+from pages.checkout_page import CheckoutPage
 
 
 @given("I am on the SauceDemo login page")
@@ -84,3 +85,43 @@ def step_verify_product_quantities(context):
     quantities = context.cart_page.get_product_quantities()
 
     assert quantities == ["1", "1", "1"]
+
+@when("I click the checkout button")
+def step_click_checkout(context):
+    context.checkout_page = CheckoutPage(context.page)
+    context.checkout_page.click_checkout()
+
+
+@when("I enter customer information")
+def step_enter_customer_information(context):
+    context.checkout_page.enter_customer_information(
+        "Susmita",
+        "Rauta",
+        "411001"
+    )
+
+
+@when("I click the continue button")
+def step_click_continue(context):
+    context.checkout_page.click_continue()
+
+
+@then("I should see the checkout overview with 3 products")
+def step_verify_checkout_overview(context):
+    title = context.checkout_page.get_checkout_title()
+    item_count = context.checkout_page.get_checkout_item_count()
+
+    assert title == "Checkout: Overview"
+    assert item_count == 3
+
+
+@when("I finish the order")
+def step_finish_order(context):
+    context.checkout_page.click_finish()
+
+
+@then("I should see the order confirmation message")
+def step_verify_order_confirmation(context):
+    message = context.checkout_page.get_confirmation_message()
+
+    assert message == "Thank you for your order!"
