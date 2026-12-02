@@ -38,6 +38,7 @@ class CheckoutPage:
     # Click continue
     def click_continue(self):
         self.continue_button.click()
+        self.page.wait_for_url("**/checkout-step-two.html")
 
     # Get checkout page title
     def get_checkout_title(self):
