@@ -2,6 +2,7 @@
 from behave import given, when, then
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
+from pages.cart_page import CartPage
 
 
 @given("I am on the SauceDemo login page")
@@ -55,3 +56,31 @@ def step_add_product_to_cart(context):
 def step_verify_cart_count(context):
     cart_count = context.inventory_page.get_cart_count()
     assert cart_count == "1"
+
+@when("I add multiple products to the cart")
+def step_add_multiple_products(context):
+    context.inventory_page.add_multiple_products_to_cart()
+
+
+@when("I open the shopping cart")
+def step_open_shopping_cart(context):
+    context.inventory_page.open_cart()
+    context.cart_page = CartPage(context.page)
+
+@then("I should see all 3 products in the cart")
+def step_verify_cart_products(context):
+    product_names = context.cart_page.get_product_names()
+
+    expected_products = [
+        "Sauce Labs Backpack",
+        "Sauce Labs Bike Light",
+        "Sauce Labs Bolt T-Shirt"
+    ]
+
+    assert product_names == expected_products
+
+@then("each product should have quantity 1")
+def step_verify_product_quantities(context):
+    quantities = context.cart_page.get_product_quantities()
+
+    assert quantities == ["1", "1", "1"]

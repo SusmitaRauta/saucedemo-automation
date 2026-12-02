@@ -30,3 +30,14 @@ Feature: SauceDemo Login
     Then I should see the products page
     When I add the Sauce Labs Backpack to the cart
     Then I should see 1 item in the cart
+
+  @regression @checkout
+  Scenario: Add multiple products and verify cart details
+    Given I am on the SauceDemo login page
+    When I enter username "standard_user" and password "secret_sauce"
+    And I click the login button
+    Then I should see the products page
+    When I add multiple products to the cart
+    And I open the shopping cart
+    Then I should see all 3 products in the cart
+    And each product should have quantity 1
