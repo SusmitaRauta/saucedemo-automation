@@ -21,3 +21,12 @@ Feature: SauceDemo Login
     When I enter username "locked_out_user" and password "secret_sauce"
     And I click the login button
     Then I should see the locked out error message
+
+  @smoke @checkout
+  Scenario: Add a single product to cart
+    Given I am on the SauceDemo login page
+    When I enter username "standard_user" and password "secret_sauce"
+    And I click the login button
+    Then I should see the products page
+    When I add the Sauce Labs Backpack to the cart
+    Then I should see 1 item in the cart

@@ -45,3 +45,13 @@ def step_verify_locked_out_error(context):
     expected_message = "Epic sadface: Sorry, this user has been locked out."
 
     assert error_message == expected_message
+
+@when("I add the Sauce Labs Backpack to the cart")
+def step_add_product_to_cart(context):
+    context.inventory_page.add_product_to_cart()
+
+
+@then("I should see 1 item in the cart")
+def step_verify_cart_count(context):
+    cart_count = context.inventory_page.get_cart_count()
+    assert cart_count == "1"
