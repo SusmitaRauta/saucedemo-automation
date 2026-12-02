@@ -1,3 +1,4 @@
+from playwright.sync_api import expect
 
 class CheckoutPage:
 
@@ -42,6 +43,7 @@ class CheckoutPage:
 
     # Get checkout page title
     def get_checkout_title(self):
+        expect(self.checkout_title).to_have_text("Checkout: Overview")
         return self.checkout_title.inner_text()
 
     # Get number of products in checkout
