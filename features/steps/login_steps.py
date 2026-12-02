@@ -125,3 +125,28 @@ def step_verify_order_confirmation(context):
     message = context.checkout_page.get_confirmation_message()
 
     assert message == "Thank you for your order!"
+
+@when("I sort products by price from low to high")
+def step_sort_products_by_price(context):
+    context.inventory_page.sort_by_price_low_to_high()
+
+
+@then("products should be displayed in ascending price order")
+def step_verify_price_sorting(context):
+    prices = context.inventory_page.get_product_prices()
+
+    price_values = [
+        float(price.replace("$", ""))
+        for price in prices
+    ]
+
+    assert price_values == sorted(price_values)
+
+@when("I click the logout button")
+def step_click_logout(context):
+    context.inventory_page.logout()
+
+
+@then("I should see the login page")
+def step_verify_login_page(context):
+    assert context.page.locator("#login-button").is_visible()

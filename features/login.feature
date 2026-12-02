@@ -42,7 +42,7 @@ Feature: SauceDemo Login
     Then I should see all 3 products in the cart
     And each product should have quantity 1
 
-   @smoke @checkout
+  @smoke @checkout
   Scenario: Complete checkout with multiple products
     Given I am on the SauceDemo login page
     When I enter username "standard_user" and password "secret_sauce"
@@ -56,3 +56,21 @@ Feature: SauceDemo Login
     Then I should see the checkout overview with 3 products
     When I finish the order
     Then I should see the order confirmation message
+
+  @regression @checkout
+  Scenario: Sort products by price from low to high
+    Given I am on the SauceDemo login page
+    When I enter username "standard_user" and password "secret_sauce"
+    And I click the login button
+    Then I should see the products page
+    When I sort products by price from low to high
+    Then products should be displayed in ascending price order
+
+  @regression @login
+  Scenario: Logout from the application
+    Given I am on the SauceDemo login page
+    When I enter username "standard_user" and password "secret_sauce"
+    And I click the login button
+    Then I should see the products page
+    When I click the logout button
+    Then I should see the login page
